@@ -109,6 +109,15 @@ footer .liens a{white-space:nowrap}
 .article-img{display:block;margin:12px 0 6px}
 .article-img img{display:block;width:100%;height:auto;border:1px solid var(--ligne);border-radius:6px}
 .article-img small{color:var(--doux)}
+.actu.une{border-top-width:8px;padding:28px}
+.actu.une h3{font-size:2rem;line-height:1.15}
+.actu.une p{font-size:1.15rem}
+.actu.repli .corps{max-height:9.5em;overflow:hidden;position:relative}
+.actu.repli .corps::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3.5em;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.actu.repli.ouvert .corps{max-height:none}
+.actu.repli.ouvert .corps::after{display:none}
+.suite{margin-top:10px;background:none;border:1px solid var(--bleu);color:var(--bleu);border-radius:999px;padding:6px 16px;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.suite:hover{background:var(--bleu);color:#fff}
 .lettre{background:var(--papier);border-left:4px solid var(--bleu);padding:4px 18px;border-radius:0 8px 8px 0}
 
 footer{margin-top:56px;padding:28px 0 40px;border-top:4px solid var(--or);background:#fff;color:var(--doux);font-size:.95rem}
@@ -134,7 +143,7 @@ footer strong{color:var(--bleu-fonce)}
   <section id="actualites">
     <h2><span class="ico">📰</span>Actualités</h2>
 
-    <article class="actu">
+    <article class="actu une">
       <div class="quand">26 novembre 2026 · Message du comité</div>
       <h3>C'est officiel&nbsp;: le référendum a abouti&nbsp;!</h3>
       <p>✅ Par courrier du 24 novembre, la Municipalité de Penthaz nous confirme que le référendum contre le crédit de CHF 8'846'000.– pour le bâtiment du Bornalet <strong>a abouti, avec 286 signatures valables</strong>.</p>
@@ -147,9 +156,10 @@ footer strong{color:var(--bleu-fonce)}
       </a>
     </article>
 
-    <article class="actu">
+    <article class="actu repli">
       <div class="quand">18 novembre 2026 · Message du comité</div>
       <h3>Les signatures ont été remises à la commune&nbsp;!</h3>
+      <div class="corps">
       <p>✅ C'est fait : toutes vos signatures ont été remises ce matin à la commune. Le nombre requis a été <strong>largement dépassé</strong>&nbsp;!</p>
       <p>Contrairement à ce qu'a laissé entendre la commune, ce ne sont pas quelques voisins excédés par le bruit du chantier, mais bien <strong>des centaines de personnes</strong> qui demandent à être consultées.</p>
       <p>Un immense MERCI à vous toutes et tous.</p>
@@ -166,11 +176,14 @@ footer strong{color:var(--bleu-fonce)}
         <li>inciter leur entourage à voter NON.</li>
       </ul>
       <p>Vous êtes partant·e&nbsp;? Écrivez-nous à <a href="mailto:referendumpenthaz@gmail.com">referendumpenthaz@gmail.com</a>, sur nos réseaux sociaux ou via le <a href="#contact">formulaire ci-dessous</a>.</p>
+      </div>
+      <button type="button" class="suite" aria-expanded="false">Lire la suite ▾</button>
     </article>
 
-    <article class="actu">
+    <article class="actu repli">
       <div class="quand">6 novembre 2026 · Message du comité</div>
       <h3>Message à la Municipalité de Penthaz</h3>
+      <div class="corps">
       <div class="lettre">
         <p>Messieurs les Municipaux,</p>
         <p>Au vu des divers propos véhéments lus sur les réseaux sociaux, nous nous permettons de vous rappeler que le droit de référendum est protégé par la loi.</p>
@@ -179,16 +192,21 @@ footer strong{color:var(--bleu-fonce)}
         <p>Encore une fois, accepter le référendum ce n'est pas voter OUI ou NON, c'est organiser un débat de fond qui mérite plus d'attention à notre sens.</p>
         <p>En vous remerciant de votre attention, nous vous adressons nos meilleures salutations.</p>
       </div>
+      </div>
+      <button type="button" class="suite" aria-expanded="false">Lire la suite ▾</button>
     </article>
 
-    <article class="actu">
+    <article class="actu repli">
       <div class="quand">6 novembre 2026 · Dans la presse</div>
       <h3>Le Journal de Cossonay parle de notre référendum</h3>
+      <div class="corps">
       <p>« Un référendum lancé » : le Journal de Cossonay présente notre démarche et rappelle que le crédit de CHF 8'846'000.– pour le bâtiment du Bornalet est remis en cause. Il reste jusqu'au <strong>20 novembre</strong> pour récolter les <strong>209 signatures</strong>.</p>
       <a class="article-img" href="journal-cossonay-2026-11-06.jpg" target="_blank" rel="noopener">
         <img src="journal-cossonay-2026-11-06.jpg" width="921" height="848" loading="lazy" alt="Article du Journal de Cossonay du 6 novembre 2026 : « Penthaz – Le crédit pour le bâtiment du Bornalet remis en cause. Un référendum lancé », avec une photo de l'ancienne école du Bornalet.">
         <small>Journal de Cossonay, vendredi 6 novembre 2026, page 9 – cliquez pour agrandir.</small>
       </a>
+      </div>
+      <button type="button" class="suite" aria-expanded="false">Lire la suite ▾</button>
     </article>
   </section>
 
@@ -329,6 +347,14 @@ if (/[?&]merci=1/.test(location.search)) {
   });
 })();
 
+</script>
+<script>
+document.querySelectorAll('.actu.repli .suite').forEach(function(b){
+  b.addEventListener('click',function(){
+    var a=b.closest('.actu'); var o=a.classList.toggle('ouvert');
+    b.setAttribute('aria-expanded',o); b.textContent=o?'Réduire ▴':'Lire la suite ▾';
+  });
+});
 </script>
 </body>
 </html>
